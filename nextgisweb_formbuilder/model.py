@@ -241,7 +241,7 @@ def validate_ngfp_file(file: Path) -> None:
                 if fs is not None:
                     with zf.open(zi, mode="r") as fd:
                         msgspec_json_decode(fd.read(), type=fs)
-    except (BadZipFile, MsgspecDecodeErrror, MsgspecValidationError):
+    except BadZipFile, MsgspecDecodeErrror, MsgspecValidationError:
         raise ValidationError(msg_generic)
 
 
@@ -257,10 +257,9 @@ class ValueAttr(SAttribute):
 
 class FileUploadAttr(SAttribute):
     def set(self, srlzr: Serializer, value: FileUploadRef, *, create: bool) -> None:
-        file = value()
-        validate_ngfp_file(file.data_path)
-        srlzr.obj.ngfp_fileobj = file.to_fileobj()
-        srlzr.obj.value = None
+        raise ValidationError(
+            gettext("Uploading NGFP forms is no longer supported. Use the 'value' attribute.")
+        )
 
 
 class UpdateFieldsAttr(SAttribute):
@@ -283,8 +282,8 @@ class UpdateFieldsAttr(SAttribute):
 
 class FormbuilderFormSerializer(Serializer, resource=FormbuilderForm):
     web_enabled = SColumn(read=ResourceScope.read, write=ResourceScope.update)
-    value = ValueAttr(read=ResourceScope.read, write=ResourceScope.update)
     file_upload = FileUploadAttr(write=ResourceScope.update)
+    value = ValueAttr(read=ResourceScope.read, write=ResourceScope.update, required=True)
     update_feature_layer_fields = UpdateFieldsAttr(write=ResourceScope.update)
 
     def deserialize(self) -> None:

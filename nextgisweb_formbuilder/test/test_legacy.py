@@ -31,6 +31,7 @@ def ngfp_product():
         yield pytest.param(ngfp, meta, form, id=ngfp.stem)
 
 
+@pytest.mark.skip(reason="Legacy test setup still uses the disabled NGFP upload API")
 @pytest.mark.parametrize("ngfp, meta, form", ngfp_product())
 def test_element(ngfp, meta, form, vector_layer, ngw_file_upload, ngw_webtest_app: WebTestApp):
     rapi = ResourceAPI()

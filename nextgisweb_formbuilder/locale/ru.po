@@ -1,22 +1,22 @@
-#: element.py:338
+#: element.py:326
 msgid "Invalid initial value: '{i}'. Expected a value matching the pattern for '{t}'."
 msgstr ""
 "Недопустимое начальное значение: '{i}'. Ожидалось значение, соответствующее "
 "шаблону для '{t}'."
 
-#: model.py:57
+#: model.py:60
 msgid "Duplicate keyname '{}' found in fields."
 msgstr "Обнаружено дублирование ключа '{}' в полях."
 
-#: model.py:62
+#: model.py:65
 msgid "Duplicate display name '{}' found in fields."
 msgstr "Обнаружено дублирование наименования '{}' в полях."
 
-#: model.py:77
+#: model.py:80
 msgid "Unknown field '{}'."
 msgstr "Неизвестное поле '{}'."
 
-#: model.py:82
+#: model.py:85
 msgid ""
 "The '{dn}' field (keyname '{kn}') is bound to two or more form elements. Each"
 " field can only be bound to a single element."
@@ -24,20 +24,20 @@ msgstr ""
 "Поле '{dn}' (ключ '{kn}') связано с двумя или более элементами формы. Каждое "
 "поле может быть связано только с одним элементом."
 
-#: model.py:93
+#: model.py:96
 msgid ""
 "The {dt} data type of the '{dn}' field (keyname '{kn}') is not compatible "
 "with the element."
 msgstr "Тип данных {dt} поля '{dn}' (ключ '{kn}') не совместим с элементом."
 
-#: model.py:97
+#: model.py:100
 msgid "The element requires a field of type {}."
 msgid_plural "The element requires a field of one of these types: {}."
 msgstr[0] "Элемент требует поле типа {}."
 msgstr[1] "Элемент требует поле одного из следующих типов: {}."
 msgstr[2] "Элемент требует поле одного из следующих типов: {}."
 
-#: model.py:114
+#: model.py:117
 msgid ""
 "The '{dn}' field (keyname '{kn}') is not bound to any element and must be "
 "removed from the form."
@@ -45,18 +45,24 @@ msgstr ""
 "Поле '{dn}' (ключ '{kn}') не связано ни с одним элементом и должно быть "
 "удалено из формы."
 
-#: model.py:195 nodepkg/editor-widget/FormbuilderEditorWidget.tsx:258
-#: nodepkg/form-widget/FormWidget.tsx:132
+#: model.py:198 nodepkg/editor-widget/FormbuilderEditorWidget.tsx:258
+#: nodepkg/form-widget/FormWidget.tsx:95
 msgid "Form"
 msgstr "Форма"
 
-#: model.py:222
+#: model.py:225
 msgid "Invalid NGFP file."
 msgstr "Некорректный файл NGFP"
 
-#: model.py:223
+#: model.py:226
 msgid "NGFP file size exceeds {} bytes."
 msgstr "Размер файла NGFP превышает {} байт."
+
+#: model.py:261
+msgid "Uploading NGFP forms is no longer supported. Use the 'value' attribute."
+msgstr ""
+"Загрузка форм в формате NGFP больше не поддерживается. Используйте "
+"атрибут «value»."
 
 #: nodepkg/editor-widget/component/AddFieldModalButton.tsx:17
 #: nodepkg/editor-widget/component/FieldPropertiesModalConent.tsx:31
@@ -390,26 +396,6 @@ msgstr ""
 msgid "All progress will be lost. Are you sure you want to cancel import?"
 msgstr "Весь прогресс будет потерян. Вы уверены, что хотите отменить импорт?"
 
-#: nodepkg/form-widget/FormWidget.tsx:20
-msgid "Upload form"
-msgstr "Загрузить форму"
-
-#: nodepkg/form-widget/FormWidget.tsx:21
-msgid "Design form"
-msgstr "Редактировать форму"
-
-#: nodepkg/form-widget/FormWidget.tsx:24
-msgid "Select a form file"
-msgstr "Выберите файл формы"
-
-#: nodepkg/form-widget/FormWidget.tsx:25
-msgid "It should be in NGFP format."
-msgstr "Он должен быть в формате NGFP."
-
-#: nodepkg/resource-action-plugin.tsx:11
-msgid "Download as NGFP"
-msgstr "Скачать NGFP"
-
 #: nodepkg/resource-section/FormbuilderResourceSection.tsx:7
 msgid "Form preview"
 msgstr "Предпросмотр формы"
@@ -434,10 +420,10 @@ msgstr "Широта"
 msgid "This field is required"
 msgstr "Это поле обязательно для заполнения"
 
-#: nodepkg/settings-widget/SettingsWidget.tsx:15
+#: nodepkg/settings-widget/SettingsWidget.tsx:18
 msgid "Use form in web feature editors"
 msgstr "Использовать форму при редактировании объектов в веб-интерфейсе"
 
-#: nodepkg/settings-widget/SettingsWidget.tsx:23
+#: nodepkg/settings-widget/SettingsWidget.tsx:25
 msgid "Settings"
 msgstr "Настройки"

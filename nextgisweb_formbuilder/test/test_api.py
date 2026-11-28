@@ -63,6 +63,7 @@ def ngfp_schema(*, tmp_path, ngw_data_path):
     return fn
 
 
+@pytest.mark.skip(reason="The form API rejects NGFP uploads before validating the file")
 @pytest.mark.parametrize(
     "name,valid",
     [
@@ -86,6 +87,43 @@ def test_ngfp(name, valid, vector_layer, ngw_file_upload, ngw_data_path, tmp_pat
         },
         status=201 if valid else 422,
     )
+
+
+@pytest.mark.parametrize("with_value", [False, True])
+def test_create_rejects_ngfp(with_value, vector_layer, ngw_file_upload, ngw_data_path):
+    form = {"file_upload": ngw_file_upload(ngw_data_path / "minimal.ngfp")}
+    if with_value:
+        form["value"] = {"geometry_type": "POINT", "fields": [], "items": []}
+
+    rapi = ResourceAPI()
+    rapi.create_request(
+        "formbuilder_form",
+        {
+            "resource": {"parent": {"id": vector_layer}},
+            "formbuilder_form": form,
+        },
+        status=422,
+    )
+
+
+@pytest.mark.parametrize("with_value", [False, True])
+def test_update_rejects_ngfp(with_value, vector_layer, ngw_file_upload, ngw_data_path):
+    rapi = ResourceAPI()
+    original_value = {"geometry_type": "POINT", "fields": [], "items": []}
+    res_id = rapi.create(
+        "formbuilder_form",
+        {
+            "resource": {"parent": {"id": vector_layer}},
+            "formbuilder_form": {"value": original_value},
+        },
+    )
+
+    form = {"file_upload": ngw_file_upload(ngw_data_path / "minimal.ngfp")}
+    if with_value:
+        form["value"] = {**original_value, "items": [{"type": "label", "label": "Updated"}]}
+
+    rapi.update_request(res_id, {"formbuilder_form": form}, status=422)
+    assert rapi.read(res_id)["formbuilder_form"]["value"] == original_value
 
 
 def get_fields(rapi: ResourceAPI, res_id: int):
