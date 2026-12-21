@@ -1,18 +1,18 @@
-import { Select } from "antd";
-import type { SelectProps } from "antd";
 import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import type { FC } from "react";
 
+import { FieldSelect } from "@nextgisweb/feature-layer/field-select";
+import type { FieldSelectProps } from "@nextgisweb/feature-layer/field-select";
+
 import type { FormbuilderEditorStore } from "../FormbuilderEditorStore";
 
 import { AddFieldModalButton } from "./AddFieldModalButton";
-import { FieldLabel } from "./FieldLabel";
 import type { SerializedFieldFromSchema } from "./PropertiesPanel";
 
-interface FieldSelectProps {
+interface FieldSelectInputProps {
   prop: SerializedFieldFromSchema;
-  fieldOptions: SelectProps["options"];
+  fieldOptions: FieldSelectProps["options"];
   store: FormbuilderEditorStore;
   updateFieldInSelectedInput: (
     newFieldKeyname: string,
@@ -22,7 +22,7 @@ interface FieldSelectProps {
   onChange?: (value: string) => void;
 }
 
-export const FieldSelectInput: FC<FieldSelectProps> = observer(
+export const FieldSelectInput: FC<FieldSelectInputProps> = observer(
   ({
     prop,
     fieldOptions = [],
@@ -45,18 +45,13 @@ export const FieldSelectInput: FC<FieldSelectProps> = observer(
 
         return {
           ...option,
-          label: (
-            <FieldLabel
-              label={option.label}
-              datatype={fullFieldData?.datatype}
-            />
-          ),
+          datatype: fullFieldData?.datatype,
           disabled: disabledDatatypeChecked,
         };
       }) || [];
 
     return (
-      <Select
+      <FieldSelect
         open={open}
         onOpenChange={setOpen}
         value={value}

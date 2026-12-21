@@ -2,6 +2,8 @@ import { observer } from "mobx-react-lite";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
+import { FieldSelect } from "@nextgisweb/feature-layer/field-select";
+import type { FieldSelectProps } from "@nextgisweb/feature-layer/field-select";
 import {
   Button,
   Form,
@@ -11,7 +13,7 @@ import {
   Space,
   useToken,
 } from "@nextgisweb/gui/antd";
-import type { FormProps, SelectProps } from "@nextgisweb/gui/antd";
+import type { FormProps } from "@nextgisweb/gui/antd";
 import { gettext } from "@nextgisweb/pyramid/i18n";
 
 import type {
@@ -23,8 +25,6 @@ import { labelsClassName } from "../form-util";
 import { isFieldOccupied } from "../util/fieldRelatedOperations";
 import { getNewFieldKeynamePostfix } from "../util/newFieldKeyname";
 import { useFieldValidationRules } from "../util/useFieldValidationRules";
-
-import { FieldLabel } from "./FieldLabel";
 
 import LockIcon from "@nextgisweb/icon/material/lock/outline";
 
@@ -185,16 +185,16 @@ type FieldPropertiesModalConentProps = {
   dispatchPendingNewField: (val: FormbuilderEditorField) => void;
 };
 
-const FieldSelect = observer<SelectProps & { addButton: ReactNode }>(
+const FieldSelectAndAdd = observer<FieldSelectProps & { addButton: ReactNode }>(
   ({ addButton, ...rest }) => (
     <Space.Compact style={{ width: "100%" }}>
-      <Select styles={{ root: { minWidth: 0 } }} {...rest} />
+      <FieldSelect styles={{ root: { minWidth: 0 } }} {...rest} />
       {addButton}
     </Space.Compact>
   )
 );
 
-FieldSelect.displayName = "FieldSelect";
+FieldSelectAndAdd.displayName = "FieldSelectWithAddButton";
 
 export const FieldPropertiesModalConent = observer(
   ({
@@ -346,7 +346,7 @@ export const FieldPropertiesModalConent = observer(
             label={fieldProp.formLabel}
             name={fieldProp.keyname}
           >
-            <FieldSelect
+            <FieldSelectAndAdd
               options={fieldOptions.map((field) => {
                 const fullFieldData = [
                   ...store.fields,
@@ -363,12 +363,7 @@ export const FieldPropertiesModalConent = observer(
 
                 return {
                   ...field,
-                  label: (
-                    <FieldLabel
-                      label={field.label}
-                      datatype={fullFieldData?.datatype}
-                    />
-                  ),
+                  datatype: fullFieldData?.datatype,
                   disabled: disabledDatatypeChecked,
                 };
               })}
