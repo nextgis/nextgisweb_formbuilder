@@ -3,6 +3,7 @@
 CREATE TABLE formbuilder_form (
     id integer NOT NULL,
     value jsonb,
+    extra jsonb NOT NULL,
     ngfp_fileobj_id integer,
     web_enabled boolean NOT NULL,
     PRIMARY KEY (id),

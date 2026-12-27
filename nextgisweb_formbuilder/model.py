@@ -183,6 +183,9 @@ class FormbuilderFormValue(Struct, kw_only=True):
                         attrs["text"] = ""
 
 
+FormbuilderFormExtra = dict[str, Any]
+
+
 NGFP_MAX_SIZE = 10 * 1 << 20
 NGFP_FILE_SCHEMA: dict[str, Any] = {
     "meta.json": dict,
@@ -201,6 +204,10 @@ class FormbuilderForm(Resource):
     __scope__ = DataScope
 
     value: Mapped[FormbuilderFormValue | None] = mapped_column(Msgspec(FormbuilderFormValue))
+    extra: Mapped[FormbuilderFormExtra] = mapped_column(
+        Msgspec(FormbuilderFormExtra),
+        default=FormbuilderFormExtra,
+    )
     ngfp_fileobj_id: Mapped[int | None] = mapped_column(sa.ForeignKey(FileObj.id))
     web_enabled: Mapped[bool] = mapped_column(sa.Boolean, default=False)
 
@@ -241,7 +248,7 @@ def validate_ngfp_file(file: Path) -> None:
                 if fs is not None:
                     with zf.open(zi, mode="r") as fd:
                         msgspec_json_decode(fd.read(), type=fs)
-    except (BadZipFile, MsgspecDecodeErrror, MsgspecValidationError):
+    except BadZipFile, MsgspecDecodeErrror, MsgspecValidationError:
         raise ValidationError(msg_generic)
 
 
@@ -281,9 +288,18 @@ class UpdateFieldsAttr(SAttribute):
                     parent.fields.append(field)
 
 
+class ExtraAttr(SAttribute):
+    def get(self, srlzr: Serializer) -> FormbuilderFormExtra:
+        return srlzr.obj.extra
+
+    def set(self, srlzr: Serializer, value: FormbuilderFormExtra, *, create: bool) -> None:
+        super().set(srlzr, value, create=create)
+
+
 class FormbuilderFormSerializer(Serializer, resource=FormbuilderForm):
     web_enabled = SColumn(read=ResourceScope.read, write=ResourceScope.update)
     value = ValueAttr(read=ResourceScope.read, write=ResourceScope.update)
+    extra = ExtraAttr(read=ResourceScope.read, write=ResourceScope.update)
     file_upload = FileUploadAttr(write=ResourceScope.update)
     update_feature_layer_fields = UpdateFieldsAttr(write=ResourceScope.update)
 

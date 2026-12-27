@@ -92,6 +92,24 @@ def get_fields(rapi: ResourceAPI, res_id: int):
     return rapi.read(res_id)["feature_layer"]["fields"]
 
 
+def test_extra(vector_layer):
+    rapi = ResourceAPI()
+
+    extra = {"foo": "bar", "nested": {"enabled": True}}
+    res_id = rapi.create(
+        "formbuilder_form",
+        {
+            "resource": {"parent": {"id": vector_layer}},
+            "formbuilder_form": {
+                "value": {"geometry_type": "POINT", "fields": [], "items": []},
+                "extra": extra,
+            },
+        },
+    )
+
+    assert rapi.read(res_id)["formbuilder_form"]["extra"] == extra
+
+
 def test_struct(vector_layer):
     rapi = ResourceAPI()
 
